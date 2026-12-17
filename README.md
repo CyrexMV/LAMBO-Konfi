@@ -1,33 +1,21 @@
-# Lamborghini Car Configurator (DE)
+# Lamborghini Car Configurator (DE) — Official Cloud Renders & 360° Turntable
 
-Originalgetreuer Nachbau des offiziellen deutschen **Automobili Lamborghini Fahrzeugkonfigurators** (`lang=deu&country=de`), entwickelt mit **React 18**, **TypeScript**, **Tailwind CSS** und **Vite**.
+Originalgetreuer, modernisierter Nachbau des offiziellen deutschen **Automobili Lamborghini Fahrzeugkonfigurators** (`lang=deu&country=de`), entwickelt mit **React 18**, **TypeScript**, **Tailwind CSS** und **Vite** — angebunden an den offiziellen **Lamborghini Cloud-Render-Service** (`configuratormedia.lamborghini.com`).
 
-## Features & Funktionsumfang
+## Highlights
 
-- **Intro & Modellkarussell (`/intro`)**:
-  - Alle aktuellen Modellreihen & Varianten:
-    - **Temerario**: *Temerario Spyder* & *Temerario*
-    - **Revuelto**: *Revuelto SV* & *Revuelto*
-    - **Urus**: *URUS SE Performante*, *URUS SE* & *URUS SE Tettonero Capsule*
-  - Originales Dark-Theme (`#000000` / `#181818`), Lamborghini Amber (`#ffc000`), Cookie-Policy-Dialog und WLTP-/Legal-Footer.
-- **Modellübersicht**:
-  - Performance-KPIs (`POWER`, `MAX SPEED`, `0-100 KM/H`), Schnellvorschau mit horizontalen Hexagon-Lackkacheln, Sprachauswahl-Modal (`Sprache ändern`) und `L-Code`-Loader.
-- **Haupt-Konfigurator (`EXTERIEUR`, `INTERIEUR`, `OPTIONEN`)**:
-  - **Exterieur**:
-    - *Außenfarbe*: 11 hexagonale Farbfamilien-Filter, `SHINY` / `MATT` Umschalter, Raster- & Listenansicht, 3D-facettierte Hexagon-Lackmuster über alle Lamborghini-Paletten (*Standard&Optional, Sportiva, Contemporanea, Eclettica, Classica, Tecnica, Ad Personam*).
-    - *Felgen*: Familienfilter (*Altanero*, *Triguero*, *Venancio*), *Reifen*, *Titan-Radschrauben / Carbon-Nabenkappen* sowie *Bremse und Bremssättel* (10 CCB-Farben mit automatischem Kamera-Zoom auf Rad & Bremssattel).
-    - *Ansicht von oben* (automatischer Wechsel auf Draufsicht inkl. V12/Hybrid-Motorraum & Bi-Colore/Carbon-Dach), *Details / Style-Pakete*, *Carbon* (`shiny`/`matt`) und *Lackierungen & Aufkleber* (Kontraststreifen).
-  - **Interieur**:
-    - *Farbe und Ausstattung* (*CONTRAST COLOR*, *SPORTIVA Ad Personam*, *CLASSICA Ad Personam*, *Einfarbiges Leder & Corsa Tex*) mit Hauptfarbe, Zweitfarbe und Nähten in Echtzeit-Cockpit-Vorschau (inkl. Q-citura-Steppung, gesticktem Wappen und Beifahrer-Telemetriedisplay).
-    - *Sitze und Gurte*, *Zusätzliche Polsterungen*, *Fußmatten*, *Lenkrad*, *Carbon Interieur*.
-  - **Optionen**:
-    - *Ausstattung* & *Accessori Originali* mit Kategorie-Filter-Pills und `MEHR INFORMATIONEN`-Detaildialogen.
-  - **Undo / Redo / Reset**: Vollständiger Konfigurationsverlauf.
-- **Zusammenfassung (`IHR FAHRZEUG`) & L-Code**:
-  - Gruppierte Spezifikationsübersicht mit direktem `BEARBEITEN`-Sprung in die jeweilige Unterkategorie.
-  - Deterministischer 6-stelliger **Lamborghini L-Code** (inkl. Kopieren, Druck-/PDF-Broschüre, Speichern & Laden über das `L-Code`-Modal, plus Demo-Codes `ALZCTT` und `SV1055`).
-- **Zweistufiges Händler-Anfrageformular (`ANFRAGE STELLEN`)**:
-  - Schritt `01 INFORMATIONEN` & Schritt `02 PRIVACY` mit Auswahl autorisierter deutscher Lamborghini-Händler.
+- **Echte, fotorealistische Lamborghini-Cloud-Renders in Echtzeit**:
+  - Jede Lackierung (*Shiny* & *Matt*, inkl. *Ad Personam*), jede Felge, Bremssattelfarbe, Carbon-Ausstattung und jedes Interieur-Farbschema (Hauptfarbe, Zweitfarbe, Ziernähte) wird live über die offiziellen Lamborghini-PR-Codes gerendert.
+  - Offizielles Lamborghini-Stierwappen, originale Modell-Wortmarken-SVGs (*Temerario*, *Revuelto*, *Urus*) sowie echte Felgen-, Bremssattel- und Motorraum-Thumbnails.
+- **Freie 360°-Rundum-Rotation in jeder Szene & Situation**:
+  - **18-stufiger 360°-Exterieur-Turntable** (`0°` bis `340°` in `20°`-Schritten) — jederzeit per Maus-/Touch-Ziehen, Slider, Pfeiltasten oder **Auto-Spin** drehbar (auf Intro, Modellübersicht, im Haupt-Konfigurator, in allen Lichtumgebungen, bei geöffneten Scherentüren und auf der Zusammenfassungsseite).
+  - **8-stufiger 360°-Cockpit-Innenraum-Orbit** (*Cockpit Seite, Fahrercockpit, Lenkrad & Instrumente, Mittelkonsole, Sportsitze Vorne, Sitze Frontal, Türverkleidung, Dachhimmel & Q-citura*).
+- **5 Lichtumgebungen & Live-Fahrzeuganimationen**:
+  - *Studio Nacht*, *Studio Tag*, *Atrium Nacht*, *Atrium Tag* und *Metropole Nacht* (`City`).
+  - Live schaltbare **Fahrzeug-Animationen** (*Scherentüren öffnen*, *Haube/Kofferraum*, *aktiver Heckflügel*, *Fenster senken*, *Spyder-Verdeck*) — auch im geöffneten Zustand frei um 360° drehbar!
+- **Kompletter deutscher Konfigurator-Flow**:
+  - **Alle 7 Modellvarianten**: *Temerario Spyder*, *Temerario*, *Revuelto SV*, *Revuelto*, *URUS SE Performante*, *URUS SE* und *URUS SE Tettonero Capsule*.
+  - **Undo / Redo / Reset**, **Zusammenfassung (`IHR FAHRZEUG`)**, deterministischer **6-stelliger L-Code** (Speichern & Laden) sowie zweistufiges **Händler-Anfrageformular** (`01 INFORMATIONEN` / `02 PRIVACY`).
 
 ## Lokale Ausführung
 

@@ -94,8 +94,7 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
 
   const [area, setArea] = useState<PrimaryArea>('exterior');
   const [navPath, setNavPath] = useState<string[]>([]);
-  const [cameraMode, setCameraMode] = useState<StageCameraMode>('exterior-34');
-  const [studioTheme, setStudioTheme] = useState<'white' | 'grey' | 'dark'>('white');
+  const [cameraMode, setCameraMode] = useState<StageCameraMode>('exterior-360');
   const [wltpExpanded, setWltpExpanded] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
 
@@ -133,7 +132,7 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
     }
   }, [initialJumpTarget, onClearJumpTarget]);
 
-  // Context-aware automatic camera switching matching official Lamborghini configurator
+  // Context-aware automatic camera switching while keeping full 360° drag rotation available at all times
   useEffect(() => {
     const leaf = navPath[navPath.length - 1];
     if (area === 'interior') {
@@ -142,30 +141,23 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
       } else {
         setCameraMode('interior-cabin');
       }
-      setStudioTheme('dark');
       return;
     }
 
     if (area === 'exterior') {
       if (leaf === 'calipers') {
         setCameraMode('wheel-closeup');
-        setStudioTheme('white');
       } else if (leaf === 'wheels-list' || leaf === 'wheels') {
         setCameraMode('exterior-side');
-        setStudioTheme('grey');
       } else if (leaf === 'upperview') {
         setCameraMode('exterior-top');
-        setStudioTheme('white');
       } else {
-        setCameraMode('exterior-34');
-        setStudioTheme('white');
+        setCameraMode('exterior-360');
       }
       return;
     }
 
-    // equipment
-    setCameraMode('exterior-34');
-    setStudioTheme('white');
+    setCameraMode('exterior-360');
   }, [area, navPath]);
 
   const switchArea = (nextArea: PrimaryArea) => {
@@ -604,6 +596,7 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
                       finishColor={sampleVar.finishColor}
                       accentColor={sampleVar.accentColor}
                       caliperHex={caliperHex}
+                      thumbUrl={fam.thumbUrl}
                       className="w-20 h-20"
                     />
                   </button>
@@ -632,6 +625,7 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
                       finishColor={wv.finishColor}
                       accentColor={wv.accentColor}
                       caliperHex={caliperHex}
+                      thumbUrl={wv.thumbUrl || activeFamily.thumbUrl}
                       className="w-12 h-12"
                     />
                   ),
@@ -686,6 +680,13 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
                 adPersonam: cal.adPersonam,
                 checked: config.caliperId === cal.id,
                 swatchColor: cal.hex,
+                customThumb: cal.thumbUrl ? (
+                  <img
+                    src={cal.thumbUrl}
+                    alt={cal.name}
+                    className="w-10 h-12 object-contain"
+                  />
+                ) : undefined,
                 onToggle: () =>
                   onUpdateConfig((prev) => ({ ...prev, caliperId: cal.id })),
               })
@@ -704,6 +705,13 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
                 description: opt.description,
                 adPersonam: opt.adPersonam,
                 checked: config.upperViewId === opt.id,
+                customThumb: opt.thumbUrl ? (
+                  <img
+                    src={opt.thumbUrl}
+                    alt={opt.name}
+                    className="w-14 h-11 object-contain"
+                  />
+                ) : undefined,
                 onToggle: () =>
                   onUpdateConfig((prev) => ({ ...prev, upperViewId: opt.id })),
               })
@@ -1206,8 +1214,7 @@ export const ConfiguratorScreen: React.FC<ConfiguratorScreenProps> = ({
           config={config}
           cameraMode={cameraMode}
           onChangeCamera={setCameraMode}
-          studioTheme={studioTheme}
-          showCameraSwitcher={true}
+          showHud={true}
         />
       </div>
 

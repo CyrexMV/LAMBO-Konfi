@@ -112,23 +112,22 @@ export const SummaryScreen: React.FC<SummaryScreenProps> = ({
 
   return (
     <div className="min-h-screen bg-[#141414] text-white flex flex-col">
-      {/* Top White Studio Vehicle Preview + Top-Right Square Close Button */}
-      <div className="relative w-full h-[320px] sm:h-[400px] bg-white">
+      {/* Top 360° Interactive Showroom Vehicle Preview + Top-Right Square Close Button */}
+      <div className="relative w-full h-[360px] sm:h-[460px] bg-[#0a0a0c]">
         <button
           type="button"
           onClick={onClose}
           title="Zurück zur vorherigen Seite"
           aria-label="Zurück zur vorherigen Seite"
-          className="fixed top-4 right-4 z-40 w-11 h-11 bg-[#f5f5f5] hover:bg-white border border-[#dcdcdc] text-black flex items-center justify-center shadow-md transition-colors"
+          className="fixed top-4 left-4 z-40 w-11 h-11 bg-[#f5f5f5] hover:bg-[#ffc000] border border-[#dcdcdc] text-black flex items-center justify-center shadow-md transition-colors"
         >
           <X className="w-5 h-5" />
         </button>
 
         <VehicleStage
           config={config}
-          cameraMode={filterTab === 'interior' ? 'interior-cabin' : 'exterior-34'}
-          studioTheme={filterTab === 'interior' ? 'dark' : 'white'}
-          showCameraSwitcher={false}
+          cameraMode={filterTab === 'interior' ? 'interior-360' : 'exterior-360'}
+          showHud={true}
         />
       </div>
 
@@ -193,6 +192,7 @@ export const SummaryScreen: React.FC<SummaryScreenProps> = ({
                   finishColor={wheelVar.finishColor}
                   accentColor={wheelVar.accentColor}
                   caliperHex={caliper.hex}
+                  thumbUrl={wheelVar.thumbUrl || wheelFam.thumbUrl}
                   className="w-12 h-12"
                 />
               ),

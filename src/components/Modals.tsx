@@ -73,19 +73,20 @@ export const DealerInquiryModal: React.FC<{
           Anfrageformular
         </h1>
 
-        {/* Dark Selected Vehicle Summary Banner */}
-        <div className="bg-[#313131] text-white p-4 sm:p-5 flex items-center gap-4 sm:gap-6 mb-8">
-          <div className="w-28 h-16 bg-white shrink-0 overflow-hidden">
+        {/* Dark Selected Vehicle Summary Banner with 360°-Draggable Thumbnail! */}
+        <div className="bg-[#181818] text-white p-4 sm:p-5 flex items-center gap-4 sm:gap-6 mb-8 border border-[#313131]">
+          <div className="w-36 h-24 bg-black shrink-0 overflow-hidden border border-white/15">
             <VehicleStage
               config={config}
-              cameraMode="exterior-34"
-              studioTheme="white"
-              showCameraSwitcher={false}
+              cameraMode="exterior-360"
+              showHud={false}
+              compact={false}
+              resolution={{ width: 640, height: 480 }}
             />
           </div>
           <div className="min-w-0">
-            <div className="text-[11px] font-lambo-cnd font-extrabold uppercase tracking-wider text-[#f5f5f5]">
-              AUSGEWÄHLTES FAHRZEUG
+            <div className="text-[11px] font-lambo-cnd font-extrabold uppercase tracking-wider text-[#ffc000]">
+              AUSGEWÄHLTES FAHRZEUG (360° ZIEHEN ZUM DREHEN)
             </div>
             <div className="text-xs sm:text-sm font-medium text-white mt-1 truncate">
               {variant.year} Lamborghini {variant.shortTabName} | {paint.name} | {lCode}

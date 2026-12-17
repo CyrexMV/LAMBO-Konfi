@@ -15,9 +15,26 @@ export type ColorFamily =
 
 export type PaintFinish = 'SHINY' | 'MATT';
 
+export type LamborghiniEnvironmentId =
+  | 'envstudionewnight'
+  | 'envstudionewday'
+  | 'envatriumnight'
+  | 'envatriumday'
+  | 'envracingday'
+  | 'envchicagonight';
+
+export type LamborghiniAnimationTrigger =
+  | 'animdoors'
+  | 'animwindows'
+  | 'animrearwing'
+  | 'animliftingsystem'
+  | 'animtrunk'
+  | 'animroof';
+
 export interface PaintOption {
   id: string;
   name: string;
+  prCode: string; // e.g. "f14 q0n2"
   hex: string;
   highlightHex: string;
   shadowHex: string;
@@ -39,39 +56,51 @@ export interface WheelFamily {
   name: string;
   size: string;
   spokeStyle: 'y-spoke' | 'multi-spoke' | 'aero-star';
+  supportedFamilies?: ModelFamilyId[];
   adPersonam?: boolean;
+  thumbUrl?: string;
 }
 
 export interface WheelVariant {
   id: string;
   familyId: string;
   name: string;
+  prCode: string;
+  prCodeByModelFamily?: Partial<Record<ModelFamilyId, string>>;
   finishColor: string;
   accentColor: string;
   adPersonam?: boolean;
+  thumbUrl?: string;
 }
 
 export interface CaliperOption {
   id: string;
   name: string;
+  prCode: string;
   hex: string;
   adPersonam?: boolean;
   description: string;
+  thumbUrl?: string;
 }
 
 export interface SelectableOption {
   id: string;
   name: string;
+  prCode?: string;
+  prCodeMatt?: string;
+  prCodeByModelFamily?: Partial<Record<ModelFamilyId, string>>;
   category?: string;
   description: string;
   adPersonam?: boolean;
   visualEffect?: string;
   colorHex?: string;
+  thumbUrl?: string;
 }
 
 export interface InteriorScheme {
   id: string;
   name: string;
+  prCode: string;
   subtitle: string;
   adPersonam?: boolean;
 }
@@ -79,6 +108,7 @@ export interface InteriorScheme {
 export interface InteriorColorSwatch {
   id: string;
   name: string;
+  prCode: string;
   hex: string;
 }
 
@@ -96,6 +126,14 @@ export interface VehicleVariant {
   wltpNotice: string;
   bodyType: 'coupe-v12' | 'coupe-v8' | 'spyder-v8' | 'suv';
   year: string;
+  // Official Lamborghini Render Service Identifiers
+  modelCode: string;
+  modelVersion: number;
+  modelYear: number;
+  modelExtensions: string[];
+  wordmarkSvgUrl: string;
+  introHeroImageUrl: string;
+  overviewHeroImageUrl: string;
 }
 
 export interface VehicleConfiguration {
@@ -126,10 +164,13 @@ export interface VehicleConfiguration {
 }
 
 export type StageCameraMode =
+  | 'exterior-360'
   | 'exterior-34'
   | 'exterior-side'
   | 'wheel-closeup'
   | 'exterior-top'
   | 'exterior-rear'
+  | 'exterior-engine'
+  | 'interior-360'
   | 'interior-cabin'
   | 'interior-seats';
